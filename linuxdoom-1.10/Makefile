@@ -6,9 +6,9 @@
 #
 CC=  gcc  # gcc or g++
 
-CFLAGS=-g -Wall -DNORMALUNIX -DLINUX # -DUSEASM 
-LDFLAGS=-L/usr/X11R6/lib
-LIBS=-lXext -lX11 -lnsl -lm
+CFLAGS=-g -Wall -DNORMALUNIX -DLINUX $(shell sdl2-config --cflags)
+LDFLAGS=
+LIBS=$(shell sdl2-config --libs) -lm
 
 # subdirectory for objects
 O=linux
@@ -86,6 +86,9 @@ clean:
 $(O)/linuxxdoom:	$(OBJS) $(O)/i_main.o
 	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) $(O)/i_main.o \
 	-o $(O)/linuxxdoom $(LIBS)
+
+$(O)/i_video.o: i_video_wayland.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(O)/%.o:	%.c
 	$(CC) $(CFLAGS) -c $< -o $@

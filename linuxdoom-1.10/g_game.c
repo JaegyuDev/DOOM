@@ -26,6 +26,8 @@ rcsid[] = "$Id: g_game.c,v 1.8 1997/02/03 22:45:09 b1 Exp $";
 
 #include <string.h>
 #include <stdlib.h>
+#include <stdint.h>
+
 
 #include "doomdef.h" 
 #include "doomstat.h"
@@ -145,26 +147,26 @@ byte*		savebuffer;
 // 
 // controls (have defaults) 
 // 
-int             key_right;
-int		key_left;
+intptr_t             key_right;
+intptr_t		key_left;
 
-int		key_up;
-int		key_down; 
-int             key_strafeleft;
-int		key_straferight; 
-int             key_fire;
-int		key_use;
-int		key_strafe;
-int		key_speed; 
+intptr_t		key_up;
+intptr_t		key_down; 
+intptr_t             key_strafeleft;
+intptr_t		key_straferight; 
+intptr_t             key_fire;
+intptr_t		key_use;
+intptr_t		key_strafe;
+intptr_t		key_speed; 
  
-int             mousebfire; 
-int             mousebstrafe; 
-int             mousebforward; 
+intptr_t             mousebfire; 
+intptr_t             mousebstrafe; 
+intptr_t             mousebforward; 
  
-int             joybfire; 
-int             joybstrafe; 
-int             joybuse; 
-int             joybspeed; 
+intptr_t             joybfire; 
+intptr_t             joybstrafe; 
+intptr_t             joybuse; 
+intptr_t             joybspeed; 
  
  
  

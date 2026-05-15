@@ -62,6 +62,7 @@ rcsid[] = "$Id: m_menu.c,v 1.7 1997/02/03 22:45:10 b1 Exp $";
 #include "sounds.h"
 
 #include "m_menu.h"
+#include <stdint.h>
 
 
 
@@ -76,12 +77,12 @@ extern boolean		chat_on;		// in heads-up code
 int			mouseSensitivity;       // has default
 
 // Show messages has default, 0 = off, 1 = on
-int			showMessages;
+intptr_t			showMessages;
 	
 
 // Blocky mode, has default, 0 = high, 1 = normal
-int			detailLevel;		
-int			screenblocks;		// has default
+intptr_t			detailLevel;		
+intptr_t			screenblocks;		// has default
 
 // temp for screenblocks (0-9)
 int			screenSize;		
